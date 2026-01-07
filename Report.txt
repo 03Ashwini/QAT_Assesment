@@ -1,0 +1,102 @@
+QUALIFICATION ASSESSMENT TEST (QAT) - FINAL SUMMARY REPORT
+Project Title: Adult Census Income Prediction Analysis
+
+Dataset Link: Kaggle - Dataset Link: https://www.kaggle.com/datasets/uciml/adult-census-income
+
+---------------------
+1. PROJECT OVERVIEW
+---------------------
+The objective of this project is to build a machine learning pipeline to predict whether an 
+individual's annual income exceeds $50,000 based on census data (demographics, education, occupation, etc.). This is a binary classification problem.
+
+-------------------------------------------------
+2. TASK-WISE APPROACH & FINDINGS
+-------------------------------------------------
+--------------------------------------------------------------
+TASK 1: DATA PREPROCESSING & EXPLORATORY DATA ANALYSIS (EDA)
+---------------------------------------------------------------
+Approach:
+
+Data Cleaning: Handled missing values represented by '?' by removing them to ensure data quality.
+
+Encoding: Converted categorical features (e.g., Workclass, Occupation, Sex) into numerical format using LabelEncoder.
+
+Scaling: Applied StandardScaler to numerical features (Age, Capital-gain, etc.) to normalize the data for better model convergence.
+
+Key Findings:
+
+The dataset is imbalanced, with significantly more records in the '<=50K' category.
+
+EDA showed that features like 'Age', 'Education-num', and 'Capital-gain' have a strong positive correlation with higher income levels.
+
+--------------------------------------
+TASK 2: MODEL TRAINING & EVALUATION
+--------------------------------------
+Approach:
+
+Split the data into 80% Training and 20% Testing sets.
+
+Implemented three models: Logistic Regression, Random Forest, and XGBoost.
+
+Evaluated models using Accuracy and F1-Score to account for class imbalance.
+
+Key Findings:
+
+Random Forest emerged as the best performing model with an initial accuracy of ~85%, outperforming Logistic Regression. It was selected for final optimization.
+
+---------------------------------------------------------
+TASK 3: MODEL OPTIMIZATION, EXPLAINABILITY & DEPLOYMENT
+----------------------------------------------------------
+Approach:
+
+Optimization: Used GridSearchCV to tune hyperparameters (max_depth, n_estimators).
+
+Explainability: Implemented Permutation Importance to rank features based on their actual impact on prediction accuracy.
+
+Fairness Analysis: Evaluated the model’s performance across Gender groups (Male vs. Female) to identify bias.
+
+Deployment: Developed a REST API using FastAPI to serve real-time predictions.
+
+Key Findings:
+
+Best Params: {'max_depth': 15, 'n_estimators': 50}.
+
+Top Features: 'Age', 'Capital-gain', and 'Relationship' are the most critical predictors.
+
+Fairness Insight: The model is more accurate for the Female group (~93%) than the Male group (~82%), likely due to the higher frequency of low-income records in the female demographic.
+----------------------------------------------------------------------
+3. WORKING FLOW (PIPELINE)
+----------------------------------------------------------------------
+Data Loading: Importing the adult.csv dataset.
+
+Preprocessing: Cleaning '?' values and encoding labels.
+
+Feature Engineering: Scaling numerical data for uniformity.
+
+Model Tuning: Finding optimal parameters via Grid Search.
+
+Serialization: Saving the trained best_model.pkl and scaler.pkl using joblib.
+
+API Deployment: Running main.py via Uvicorn to host the prediction service.
+
+----------------------------------------------------------------------
+4. FINAL RESULTS SUMMARY
+----------------------------------------------------------------------
+Optimized Model: Random Forest Classifier.
+
+Test Accuracy: Approximately 85-86%.
+
+Explainability: Model decisions are primarily driven by capital gains and age.
+
+Deployment Status: Successfully deployed as a FastAPI service at localhost:8000.
+
+---------------------------------------------------------------------------
+5. INSTRUCTIONS TO RUN
+---------------------------------------------------------------------------
+Environment: Activate the adult_ml virtual environment.
+
+Training: Run the Jupyter Notebook to generate .pkl files.
+
+Deployment: Run "uvicorn main:app --reload" in the terminal.
+
+Testing: Access http://127.0.0.1:8000/docs to test the API.
